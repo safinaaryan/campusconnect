@@ -119,7 +119,7 @@ All sample passwords are in `database.sql`.
 | Student | `STU003` | `pass1234` | Failed Mathematics, overall result Failed |
 | Teacher | `TEA001` | `pass1234` | Teacher portal (Mr. Abdul Karim) |
 
-Students `STU004` to `STU020` and teachers `TCH002`, `TCH003` are also available.
+Students `STU004` to `STU020` and teachers `TEA002`, `TEA003` are also available.
 
 ## How results are calculated
 
