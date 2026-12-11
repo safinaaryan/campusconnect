@@ -1,137 +1,163 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Student Exam Portal</title>
-  <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700;900&family=Source+Sans+3:wght@300;400;600&display=swap" rel="stylesheet"/>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Campus Connect | Examination &amp; Results Portal</title>
+  <meta name="description" content="Campus Connect is an examination and results portal. Students view their annual exam results; teachers record and update marks.">
+  <meta name="theme-color" content="#0d1f3c">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230d1f3c'/%3E%3Cpath d='M16 7 4 13l12 6 12-6-12-6Z' fill='%23c9a84c'/%3E%3Cpath d='M9 16v5c0 1.7 3.1 3.5 7 3.5s7-1.8 7-3.5v-5l-7 3.5L9 16Z' fill='%23e8c97a'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@700;900&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to content</a>
 
   <header class="site-header">
-    <div style="display: flex; align-items: center; gap: 1rem;">
-      <div class="logo">🜁</div>
+    <div class="brand-wrap">
+      <svg class="logo" viewBox="0 0 32 32" aria-hidden="true">
+        <path d="M16 6 3 12.5 16 19l13-6.5L16 6Z" fill="currentColor"/>
+        <path d="M8.5 15.8V21c0 1.9 3.4 3.8 7.5 3.8s7.5-1.9 7.5-3.8v-5.2L16 19.5l-7.5-3.7Z" fill="currentColor" opacity=".7"/>
+        <path d="M27 13.5v6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+      </svg>
       <div>
-        <div class="brand">CAMPUS CONNECT</div>
-        <div class="tagline">Official Examination & Results System</div>
+        <div class="brand">Campus Connect</div>
+        <div class="tagline">Examination &amp; Results Portal</div>
       </div>
     </div>
-    <div style="font-size: 0.85rem; letter-spacing: 1px; color: var(--gold); font-weight: 600;">ANNUAL REPORT 2026</div>
+    <div class="header-actions">
+      <span class="header-meta">Annual results 2026</span>
+      <button type="button" class="btn-signout" id="signout-btn" onclick="logoutAll()" hidden>Sign out</button>
+    </div>
   </header>
 
-  <main>
+  <main id="main">
 
-    <div class="page active" id="page-login" style="max-width: 1000px; width: 100%;">
-      <div style="display: flex; gap: 2rem; flex-wrap: wrap; justify-content: center; width: 100%;">
-        
-        <div class="card" style="flex: 1; min-width: 320px;">
-          <h1 class="card-title">Student Login</h1>
-          <p class="card-subtitle">Enter your credentials to view your annual exam report</p>
-          <div class="alert error" id="login-error" style="display:none;"></div>
-          
+    <!-- ============ SIGN-IN ============ -->
+    <section class="page active" id="page-login" aria-labelledby="login-heading">
+      <div class="intro">
+        <h1 class="page-title" id="login-heading" tabindex="-1">Sign in to Campus Connect</h1>
+        <p class="page-lead">Students can view their annual exam results. Teachers can record and update marks.</p>
+      </div>
+
+      <div class="login-sheet">
+        <form class="login-panel" id="student-form" onsubmit="handleLogin(event)" novalidate>
+          <h2 class="panel-title">Student</h2>
+          <p class="panel-sub">View your annual exam report</p>
+          <div class="alert error" id="login-error" role="alert"></div>
+
           <div class="form-group">
             <label for="student-id">Student ID</label>
-            <input type="text" id="student-id" placeholder="e.g. STU001" autocomplete="off" />
-            <p class="field-hint">Your unique student identification number</p>
+            <input type="text" id="student-id" placeholder="e.g. STU001" autocomplete="username" spellcheck="false" aria-describedby="student-id-hint">
+            <p class="field-hint" id="student-id-hint">Printed on your student ID card</p>
           </div>
           <div class="form-group">
             <label for="password">Password</label>
-            <input type="password" id="password" placeholder="Enter your password" />
+            <input type="password" id="password" placeholder="Enter your password" autocomplete="current-password">
           </div>
           <div class="form-group">
-            <label for="confirm-password">Confirm Password</label>
-            <input type="password" id="confirm-password" placeholder="Re-enter your password" />
-            <p class="field-hint" id="pw-match-hint"></p>
+            <label for="confirm-password">Confirm password</label>
+            <input type="password" id="confirm-password" placeholder="Re-enter your password" autocomplete="current-password" aria-describedby="pw-match-hint">
+            <p class="field-hint" id="pw-match-hint" aria-live="polite"></p>
           </div>
-          <button class="btn" id="login-btn" onclick="handleLogin()">View My Result</button>
-          
-          
-          </p>
-        </div>
+          <button type="submit" class="btn" id="login-btn">View my result</button>
+        </form>
 
-        <div class="card" style="flex: 1; min-width: 320px;">
-          <h1 class="card-title">Teacher Login</h1>
-          <p class="card-subtitle">Enter your credentials to upload and manage student marks</p>
-          <div class="alert error" id="teacher-login-error" style="display:none;"></div>
-          
+        <form class="login-panel" id="teacher-form" onsubmit="handleTeacherLogin(event)" novalidate>
+          <h2 class="panel-title">Teacher</h2>
+          <p class="panel-sub">Record and update student marks</p>
+          <div class="alert error" id="teacher-login-error" role="alert"></div>
+
           <div class="form-group">
             <label for="teacher-id">Teacher ID</label>
-            <input type="text" id="teacher-id" placeholder="e.g. TEA001" autocomplete="off" />
-            <p class="field-hint">Your unique instructor identification number</p>
+            <input type="text" id="teacher-id" placeholder="e.g. TCH001" autocomplete="username" spellcheck="false" aria-describedby="teacher-id-hint">
+            <p class="field-hint" id="teacher-id-hint">Your staff identification number</p>
           </div>
           <div class="form-group">
             <label for="teacher-password">Password</label>
-            <input type="password" id="teacher-password" placeholder="Enter your password" />
+            <input type="password" id="teacher-password" placeholder="Enter your password" autocomplete="current-password">
           </div>
           <div class="form-group">
-            <label for="teacher-confirm-password">Confirm Password</label>
-            <input type="password" id="teacher-confirm-password" placeholder="Re-enter your password" />
-            <p class="field-hint" id="teacher-pw-match-hint"></p>
+            <label for="teacher-confirm-password">Confirm password</label>
+            <input type="password" id="teacher-confirm-password" placeholder="Re-enter your password" autocomplete="current-password" aria-describedby="teacher-pw-match-hint">
+            <p class="field-hint" id="teacher-pw-match-hint" aria-live="polite"></p>
           </div>
-          <button class="btn" id="teacher-login-btn" onclick="handleTeacherLogin()">Access Teacher Dashboard</button>
-          
-    
-          </p>
+          <button type="submit" class="btn" id="teacher-login-btn">Open teacher portal</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- ============ STUDENT REPORT (rendered by script.js) ============ -->
+    <section class="page" id="page-result" aria-label="Exam report"></section>
+
+    <!-- ============ TEACHER PORTAL ============ -->
+    <section class="page" id="page-teacher" aria-labelledby="teacher-heading">
+      <div class="card">
+        <div class="card-head">
+          <h1 class="card-title" id="teacher-heading" tabindex="-1">Record marks</h1>
+          <p class="card-subtitle" id="teacher-welcome">Signed in as instructor</p>
         </div>
 
-      </div>
-    </div>
-
-    <div class="page" id="page-result" style="max-width:760px">
-      </div>
-
-    <div class="page" id="page-teacher" style="max-width: 500px;">
-      <div class="card">
-        <h1 class="card-title">Teacher Portal</h1>
-        <p class="card-subtitle" id="teacher-welcome">Welcome, Instructor</p>
-        
-        <div class="alert error" id="marks-error" style="display:none;"></div>
-        <div class="alert success" id="marks-success" style="display:none;"></div>
+        <div class="alert error" id="marks-error" role="alert"></div>
+        <div class="alert success" id="marks-success" role="status"></div>
 
         <form id="marks-form" onsubmit="handleMarksSubmission(event)">
-          <div class="form-group">
-            <label for="input-student-id">Student ID</label>
-            <input type="text" id="input-student-id" placeholder="e.g. STU001" required />
-          </div>
-          <div class="form-group">
-            <label for="input-student-name">Student Name</label>
-            <input type="text" id="input-student-name" placeholder="e.g. John Doe" required />
-          </div>
-          <div class="form-group">
-            <label for="input-student-class">Class / Department</label>
-            <input type="text" id="input-student-class" placeholder="e.g. Computer Science" required />
-          </div>
-          <div class="form-group">
-            <label for="input-subject-code">Subject Code</label>
-            <input type="text" id="input-subject-code" placeholder="e.g. CSE101" required />
-          </div>
-          <div class="form-group">
-            <label for="input-marks">Marks Obtained</label>
-            <input type="text" id="input-marks" placeholder="e.g. 85" required />
-          </div>
-          <div class="form-group">
-            <label for="input-grade">Grade Letter</label>
-            <input type="text" id="input-grade" placeholder="e.g. A+" required />
-          </div>
-          <div class="form-group">
-            <label for="input-year">Exam Year</label>
-            <input type="text" id="input-year" value="2026" required />
-          </div>
-          <button type="submit" class="btn" id="submit-marks-btn">Save to Database</button>
-        </form>
+          <fieldset>
+            <legend>Student</legend>
+            <div class="field-grid">
+              <div class="form-group">
+                <label for="input-student-id">Student ID</label>
+                <input type="text" id="input-student-id" placeholder="e.g. STU001" spellcheck="false" required>
+              </div>
+              <div class="form-group">
+                <label for="input-student-name">Student name</label>
+                <input type="text" id="input-student-name" placeholder="e.g. Ayesha Rahman" required>
+              </div>
+              <div class="form-group span-2">
+                <label for="input-student-class">Class / department</label>
+                <input type="text" id="input-student-class" placeholder="e.g. Class 10" required>
+                <p class="field-hint">New student IDs are added automatically with these details.</p>
+              </div>
+            </div>
+          </fieldset>
 
-        <div style="text-align:right; margin-top:1.5rem">
-          <button class="btn-logout" onclick="logoutAll()">← Back to Login</button>
-        </div>
+          <fieldset>
+            <legend>Result</legend>
+            <div class="field-grid">
+              <div class="form-group">
+                <label for="input-subject-code">Subject code</label>
+                <input type="text" id="input-subject-code" placeholder="e.g. MATH101" spellcheck="false" required>
+              </div>
+              <div class="form-group">
+                <label for="input-year">Exam year</label>
+                <input type="number" id="input-year" value="2026" min="2000" max="2100" inputmode="numeric" required>
+              </div>
+              <div class="form-group">
+                <label for="input-marks">Marks obtained</label>
+                <input type="number" id="input-marks" placeholder="0–100" min="0" max="100" inputmode="numeric" required>
+              </div>
+              <div class="form-group">
+                <label for="input-grade">Grade</label>
+                <select id="input-grade" required>
+                  <option value="" disabled selected>Select grade</option>
+                  <option>A+</option><option>A</option><option>B+</option><option>B</option>
+                  <option>C</option><option>D</option><option>F</option>
+                </select>
+              </div>
+            </div>
+          </fieldset>
+
+          <button type="submit" class="btn" id="submit-marks-btn">Save marks</button>
+        </form>
       </div>
-    </div>
+    </section>
 
   </main>
 
   <footer class="site-footer">
-    <p>© 2026 Campus Connect Examination Authority. All Rights Reserved.</p>
-    <p style="font-size:0.72rem; opacity:0.6; margin-top:0.25rem">Secure Encryption Enabled</p>
+    <p>&copy; 2026 Campus Connect Examination Authority. All rights reserved.</p>
   </footer>
 
   <script src="script.js"></script>

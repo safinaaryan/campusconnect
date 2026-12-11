@@ -50,7 +50,7 @@ $stmt->execute();
 $result = $stmt->get_result();
 
 if ($result->num_rows === 0) {
-    echo json_encode(['success' => false, 'message' => 'Student ID not found.']);
+    echo json_encode(['success' => false, 'message' => 'Student ID not found. Check it and try again.']);
     $stmt->close();
     $conn->close();
     exit();
@@ -62,7 +62,7 @@ $stmt->close();
 // Verify password
 // In production use: password_verify($password, $student['password'])
 if ($password !== $student['password']) {
-    echo json_encode(['success' => false, 'message' => 'Incorrect password.']);
+    echo json_encode(['success' => false, 'message' => 'Incorrect password. Please try again.']);
     $conn->close();
     exit();
 }

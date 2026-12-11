@@ -19,12 +19,12 @@ $password   = trim($_POST['password']   ?? '');
 $confirm_pw = trim($_POST['confirm_password'] ?? '');
 
 if (empty($teacher_id) || empty($password) || empty($confirm_pw)) {
-    echo json_encode(['success' => false, 'message' => 'All validation input fields are required.']);
+    echo json_encode(['success' => false, 'message' => 'All fields are required.']);
     exit();
 }
 
 if ($password !== $confirm_pw) {
-    echo json_encode(['success' => false, 'message' => 'Your typed configuration passwords do not match.']);
+    echo json_encode(['success' => false, 'message' => 'Passwords do not match. Please re-enter them.']);
     exit();
 }
 
@@ -36,7 +36,7 @@ $stmt->execute();
 $result = $stmt->get_result();
 
 if ($result->num_rows === 0) {
-    echo json_encode(['success' => false, 'message' => 'Teacher identifier key code not found.']);
+    echo json_encode(['success' => false, 'message' => 'Teacher ID not found. Check it and try again.']);
     $stmt->close();
     $conn->close();
     exit();
@@ -46,7 +46,7 @@ $teacher = $result->fetch_assoc();
 $stmt->close();
 
 if ($password !== $teacher['password']) {
-    echo json_encode(['success' => false, 'message' => 'Invalid password verification entry.']);
+    echo json_encode(['success' => false, 'message' => 'Incorrect password.']);
     $conn->close();
     exit();
 }

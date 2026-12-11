@@ -10,7 +10,7 @@ header('Access-Control-Allow-Methods: POST');
 require_once 'config.php';
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-    echo json_encode(['success' => false, 'message' => 'Invalid server routing protocol.']);
+    echo json_encode(['success' => false, 'message' => 'Invalid request method.']);
     exit();
 }
 
@@ -66,9 +66,9 @@ $stmt = $conn->prepare("INSERT INTO exam_results (student_id, subject_code, mark
 $stmt->bind_param('sssssss', $student_id, $subject_code, $marks_obtained, $grade, $exam_year, $marks_obtained, $grade);
 
 if ($stmt->execute()) {
-    echo json_encode(['success' => true, 'message' => 'Database successfully committed changes.']);
+    echo json_encode(['success' => true, 'message' => 'Marks saved.']);
 } else {
-    echo json_encode(['success' => false, 'message' => 'Failed to commit changes due to database constraints.']);
+    echo json_encode(['success' => false, 'message' => 'Could not save marks. Check the details and try again.']);
 }
 
 $stmt->close();
