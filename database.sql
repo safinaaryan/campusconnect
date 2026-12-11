@@ -140,9 +140,6 @@ ON DUPLICATE KEY UPDATE
 -- =====================================================================
 
 INSERT INTO teachers (teacher_id, full_name, department, password) VALUES
-  ('TCH001', 'Mr. Abdul Karim',   'Science & Math',   'teach1234'),
-  ('TCH002', 'Ms. Fatema Begum',  'Humanities',       'teach1234'),
-  ('TCH003', 'Mr. Rahim Hasan',   'Computer Science', 'teach1234'),
   ('TEA001', 'Prof. John Doe',    'General',          'pass1234'),
   ('TEA002', 'Dr.Syed Arif',      'General',          'pass1234'),
   ('TEA003', 'Mrs.Sabira',        'General',          'pass1234'),
