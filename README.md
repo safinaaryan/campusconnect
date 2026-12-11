@@ -117,7 +117,7 @@ All sample passwords are in `database.sql`.
 | Student | `STU001` | `pass1234` | Top performer, all subjects passed |
 | Student | `STU002` | `pass1234` | Average performer, passed |
 | Student | `STU003` | `pass1234` | Failed Mathematics, overall result Failed |
-| Teacher | `TCH001` | `teach1234` | Teacher portal (Mr. Abdul Karim) |
+| Teacher | `TEA001` | `pass1234` | Teacher portal (Mr. Abdul Karim) |
 
 Students `STU004` to `STU020` and teachers `TCH002`, `TCH003` are also available.
 
